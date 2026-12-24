@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nurakhmet Zunun — приложения для iPhone</title>
+<meta name="description" content="Halo, Emori, ToDo и Slide Out — приложения для iPhone в App Store.">
+<meta property="og:title" content="Nurakhmet Zunun — приложения для iPhone">
+<meta property="og:description" content="Halo, Emori, ToDo и Slide Out в App Store.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zununn.github.io/">
+<link rel="icon" type="image/webp" href="img/halo-icon.webp">
+<style>
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:44px;-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;color:#1d1d1f;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block}
+:focus-visible{outline:3px solid #6cb4ff;outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:9;background:rgba(251,251,253,.8);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px)}
+nav div{max-width:1024px;height:44px;margin:auto;padding:0 22px;display:flex;align-items:center;justify-content:space-between;font-size:12px}
+nav b{font-size:14px;font-weight:600}
+nav ul{display:flex;gap:32px;list-style:none;padding:0}
+nav li a{display:block;padding:14px 0;opacity:.8;transition:opacity .2s}
+nav li a:hover{opacity:1}
+
+header{text-align:center;padding:88px 22px 80px}
+h1{font-size:clamp(40px,7vw,80px);line-height:1.05;font-weight:600;letter-spacing:-.022em;text-wrap:balance}
+header p{margin-top:16px;font-size:clamp(19px,2.4vw,28px);line-height:1.2;color:#6e6e73;text-wrap:balance}
+
+main{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px 12px}
+.tile{position:relative;overflow:hidden;text-align:center;height:680px;padding-top:48px;display:flex;flex-direction:column;align-items:center}
+.wide{grid-column:1/-1;margin:0 -12px;height:820px}
+.halo{background:#f5f5f7}
+.emori{background:#0e0e0e;color:#f5f5f7}
+.todo{background:#314e86;color:#fff}
+.slideout{background:#161b2f;color:#f5f5f7}
+.icon{width:64px;height:64px;border-radius:22.5%;margin-bottom:14px}
+.emori .icon,.slideout .icon{box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+h2{font-size:clamp(36px,4.4vw,56px);line-height:1.07;font-weight:600;letter-spacing:-.012em}
+.tile p{margin-top:8px;padding:0 22px;font-size:clamp(19px,2vw,26px);line-height:1.2;text-wrap:balance}
+.btn{margin-top:20px;padding:12px 22px;border-radius:980px;background:#0071e3;color:#fff;font-size:17px;line-height:1.2;transition:background .2s}
+.btn:hover{background:#0077ed}
+.todo .btn{background:#fff;color:#1d1d1f}
+.todo .btn:hover{background:#e8e8ed}
+
+.shots{flex:1;min-height:0;width:100%;margin-top:28px;display:flex;justify-content:center;align-items:flex-start}
+.shots img{height:auto;flex:none}
+.trio img{width:400px}
+.trio img:not(:nth-child(2)){margin-top:56px}
+.trio img+img{margin-left:-20px}
+.todo .shots img{width:min(360px,88%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.slideout .shots img{width:min(400px,92%)}
+
+footer{background:#f5f5f7;color:#6e6e73;font-size:12px;line-height:1.4}
+footer div{max-width:1024px;margin:auto;padding:22px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:#424245}
+footer a:hover{text-decoration:underline}
+
+@media(max-width:833px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .tile,.wide{height:640px;margin:0 -12px}
+  header{padding:64px 22px 60px}
+  nav ul{gap:18px}
+  .trio img{width:340px}
+  .trio img:not(:nth-child(2)){margin-top:40px}
+}
+@media(max-width:480px){nav b{display:none}nav div{justify-content:center}nav ul{gap:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Приложения"><div>
+  <b>Nurakhmet Zunun</b>
+  <ul>
+    <li><a href="#halo">Halo</a></li>
+    <li><a href="#emori">Emori</a></li>
+    <li><a href="#todo">ToDo</a></li>
+    <li><a href="#slideout">Slide&nbsp;Out</a></li>
+  </ul>
+</div></nav>
+
+<header>
+  <h1>Приложения для&nbsp;iPhone.</h1>
+  <p>Камера, дневник, привычки и&nbsp;головоломка.</p>
+</header>
+
+<main>
+  <section class="tile wide halo" id="halo">
+    <img class="icon" src="img/halo-icon.webp" alt="" width="64" height="64">
+    <h2>Halo</h2>
+    <p>Плёнка прямо в&nbsp;камере. Фильтр видно ещё до&nbsp;снимка.</p>
+    <a class="btn" href="https://apps.apple.com/app/id6845990792" aria-label="Halo: загрузить в App Store">Загрузить в App Store</a>
+    <div class="shots trio">
+      <img src="img/halo-1.webp" width="900" height="1603" alt="Раскрашивание чёрно-белого фото в Halo">
+      <img src="img/halo-0.webp" width="900" height="1603" alt="Камера Halo с плёночным фильтром">
+      <img src="img/halo-2.webp" width="900" height="1603" alt="Фильтр, созданный по фото, в Halo">
+    </div>
+  </section>
+
+  <section class="tile wide emori" id="emori">
+    <img class="icon" src="img/emori-icon.webp" alt="" width="64" height="64">
+    <h2>Emori</h2>
+    <p>Дневник настроения. Свои чувства, свои цвета.</p>
+    <a class="btn" href="https://apps.apple.com/app/id6815303139" aria-label="Emori: загрузить в App Store">Загрузить в App Store</a>
+    <div class="shots trio">
+      <img src="img/emori-1.webp" width="900" height="1382" alt="Список своих чувств в Emori">
+      <img src="img/emori-0.webp" width="900" height="1382" alt="Запись дня в Emori">
+      <img src="img/emori-3.webp" width="900" height="1382" alt="Календарь записей в Emori">
+    </div>
+  </section>
+
+  <section class="tile todo" id="todo">
+    <img class="icon" src="img/todo-icon.webp" alt="" width="64" height="64">
+    <h2>ToDo</h2>
+    <p>Привычки на&nbsp;сегодня на&nbsp;одном экране.</p>
+    <a class="btn" href="https://apps.apple.com/app/id6832314815" aria-label="ToDo: загрузить в App Store">Загрузить в App Store</a>
+    <div class="shots"><img src="img/todo-0.webp" width="900" height="1463" alt="Список привычек на сегодня в ToDo"></div>
+  </section>
+
+  <section class="tile slideout" id="slideout">
+    <img class="icon" src="img/slideout-icon.webp" alt="" width="64" height="64">
+    <h2>Slide Out</h2>
+    <p>У&nbsp;каждого блока своя дверь. Выведите все.</p>
+    <a class="btn" href="https://apps.apple.com/app/id6837727532" aria-label="Slide Out: загрузить в App Store">Загрузить в App Store</a>
+    <div class="shots"><img src="img/slideout-1.webp" width="900" height="903" alt="Поле головоломки Slide Out с цветными блоками"></div>
+  </section>
+</main>
+
+<footer><div>
+  <span>© 2026 Nurakhmet Zunun</span>
+  <a href="https://apps.apple.com/developer/id6815303141">Все приложения в App Store</a>
+</div></footer>
+</body>
+</html>
