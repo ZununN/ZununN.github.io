@@ -93,9 +93,9 @@ footer a:hover{text-decoration:underline}
     <p>Плёнка прямо в&nbsp;камере. Фильтр видно ещё до&nbsp;снимка.</p>
     <a class="btn" href="https://apps.apple.com/app/id6845990792" aria-label="Halo: загрузить в App Store">Загрузить в App Store</a>
     <div class="shots trio">
-      <img src="img/halo-1.webp" width="900" height="1603" alt="Раскрашивание чёрно-белого фото в Halo">
-      <img src="img/halo-0.webp" width="900" height="1603" alt="Камера Halo с плёночным фильтром">
-      <img src="img/halo-2.webp" width="900" height="1603" alt="Фильтр, созданный по фото, в Halo">
+      <img loading="lazy" src="img/halo-1.webp" width="900" height="1603" alt="Раскрашивание чёрно-белого фото в Halo">
+      <img loading="lazy" src="img/halo-0.webp" width="900" height="1603" alt="Камера Halo с плёночным фильтром">
+      <img loading="lazy" src="img/halo-2.webp" width="900" height="1603" alt="Фильтр, созданный по фото, в Halo">
     </div>
   </section>
 
@@ -105,9 +105,9 @@ footer a:hover{text-decoration:underline}
     <p>Дневник настроения. Свои чувства, свои цвета.</p>
     <a class="btn" href="https://apps.apple.com/app/id6815303139" aria-label="Emori: загрузить в App Store">Загрузить в App Store</a>
     <div class="shots trio">
-      <img src="img/emori-1.webp" width="900" height="1382" alt="Список своих чувств в Emori">
-      <img src="img/emori-0.webp" width="900" height="1382" alt="Запись дня в Emori">
-      <img src="img/emori-3.webp" width="900" height="1382" alt="Календарь записей в Emori">
+      <img loading="lazy" src="img/emori-1.webp" width="900" height="1382" alt="Список своих чувств в Emori">
+      <img loading="lazy" src="img/emori-0.webp" width="900" height="1382" alt="Запись дня в Emori">
+      <img loading="lazy" src="img/emori-3.webp" width="900" height="1382" alt="Календарь записей в Emori">
     </div>
   </section>
 
@@ -116,7 +116,7 @@ footer a:hover{text-decoration:underline}
     <h2>ToDo</h2>
     <p>Привычки на&nbsp;сегодня на&nbsp;одном экране.</p>
     <a class="btn" href="https://apps.apple.com/app/id6832314815" aria-label="ToDo: загрузить в App Store">Загрузить в App Store</a>
-    <div class="shots"><img src="img/todo-0.webp" width="900" height="1463" alt="Список привычек на сегодня в ToDo"></div>
+    <div class="shots"><img loading="lazy" src="img/todo-0.webp" width="900" height="1463" alt="Список привычек на сегодня в ToDo"></div>
   </section>
 
   <section class="tile slideout" id="slideout">
@@ -124,7 +124,7 @@ footer a:hover{text-decoration:underline}
     <h2>Slide Out</h2>
     <p>У&nbsp;каждого блока своя дверь. Выведите все.</p>
     <a class="btn" href="https://apps.apple.com/app/id6837727532" aria-label="Slide Out: загрузить в App Store">Загрузить в App Store</a>
-    <div class="shots"><img src="img/slideout-1.webp" width="900" height="903" alt="Поле головоломки Slide Out с цветными блоками"></div>
+    <div class="shots"><img loading="lazy" src="img/slideout-1.webp" width="900" height="903" alt="Поле головоломки Slide Out с цветными блоками"></div>
   </section>
 </main>
 
@@ -132,5 +132,42 @@ footer a:hover{text-decoration:underline}
   <span>© 2026 Nurakhmet Zunun</span>
   <a href="https://apps.apple.com/developer/id6815303141">Все приложения в App Store</a>
 </div></footer>
+<script>
+// Русский, если он стоит у пользователя раньше английского; иначе английский. В разметке текст русский.
+const lang = (navigator.languages || [navigator.language]).map(l => l.slice(0, 2).toLowerCase()).find(l => l === 'ru' || l === 'en') || 'en';
+if (lang === 'en') {
+  const $ = (s, t) => document.querySelector(s).textContent = t;
+  document.documentElement.lang = 'en';
+  document.title = 'Nurakhmet Zunun — iPhone apps';
+  document.querySelector('meta[name=description]').content = 'Halo, Emori, ToDo and Slide Out: iPhone apps on the App Store.';
+  document.querySelector('nav').setAttribute('aria-label', 'Apps');
+  $('h1', 'Apps for\u00a0iPhone.');
+  $('header p', 'A camera, a diary, a habit tracker and a\u00a0puzzle.');
+  $('#halo p', 'Film, right in the camera. See the filter before you\u00a0shoot.');
+  $('#emori p', 'A mood diary. Your feelings, your\u00a0colors.');
+  $('#todo p', 'Today’s habits on one\u00a0screen.');
+  $('#slideout p', 'Every block has a door. Get them all\u00a0out.');
+  $('footer a', 'All apps on the App Store');
+  document.querySelectorAll('.btn').forEach(b => {
+    b.textContent = 'Download on the App Store';
+    b.setAttribute('aria-label', b.parentNode.querySelector('h2').textContent + ': download on the App Store');
+  });
+  const alt = {
+    'halo-1': 'Colorizing a black-and-white photo in Halo',
+    'halo-0': 'Halo camera with a film filter',
+    'halo-2': 'A filter made from a photo in Halo',
+    'emori-1': 'A list of custom feelings in Emori',
+    'emori-0': 'Logging a day in Emori',
+    'emori-3': 'Calendar of entries in Emori',
+    'todo-0': 'Today’s habit list in ToDo',
+    'slideout-1': 'Slide Out puzzle board with colored blocks'
+  };
+  document.querySelectorAll('.shots img').forEach(i => {
+    const n = i.getAttribute('src').slice(4, -5);
+    i.src = 'img/en/' + n + '.webp';
+    i.alt = alt[n];
+  });
+}
+</script>
 </body>
 </html>
